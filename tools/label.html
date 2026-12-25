@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../css/fonts.css"><body style="margin:0;width:2600px;height:1260px;overflow:hidden"><svg id="s" width="2600" height="1260" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Етикет 2600x1260, обвива целия кен. Лице на x=1300, гръб на 0/2600. Мехурчетата тръгват от дъното и изчистват цвета до бяло.
+function draw({n,sub,a,b,ink}){let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ let o=`<rect width="2600" height="1260" fill="#fdfdfb"/><path d="M0 860H2600V1260H0Z" fill="${a}"/>`;
+ for(let i=0;i<260;i++){const t=rnd()**1.7,x=rnd()*2600,y=900-t*620,s=(1-t)*62+7;for(const d of[-2600,0,2600])o+=`<circle cx="${x+d}" cy="${y}" r="${s}" fill="${i%7===0?b:a}"/>`}
+ for(let i=0;i<70;i++){const x=rnd()*2600,y=930+rnd()*300;o+=`<circle cx="${x}" cy="${y}" r="${6+rnd()*26}" fill="#fff" opacity="${.12+rnd()*.25}"/>`}
+ o+=`<rect width="2600" height="96" fill="${ink}"/>`;
+ for(const x of[0,1300,2600])o+=`<text x="${x}" y="440" text-anchor="middle" font-family="Cond" font-weight="900" font-size="385" letter-spacing="-6" fill="${ink}">Резка</text>`;
+ o+=`<g text-anchor="middle" font-family="Cond" font-weight="900" fill="#fff"><text x="1300" y="1010" font-size="178">${n}</text><text x="1300" y="1096" font-size="66" font-weight="700">${sub}</text></g>`;
+ for(const x of[0,2600])o+=`<g text-anchor="middle" font-family="Cond" font-weight="800" font-size="76" fill="#fff"><text x="${x}" y="960">Вода, плод,</text><text x="${x}" y="1036">мехурчета. Това е.</text><text x="${x}" y="1130" font-size="54">330 мл</text></g>`;
+ document.getElementById('s').innerHTML=o}
+</script>
